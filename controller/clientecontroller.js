@@ -2,22 +2,21 @@ const { Cliente } = require('../models');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-// hay que ejecutar el comando npm install jsonwebtoken y crear la variable de entorno JWT_SECRET
+
 
 const clienteController = {
-    // Método para registrar un nuevo cliente
+    
     async registrarCliente(req, res) {
         try {
             const { nombre, correo, numLic, password } = req.body;
 
-            // Validar que se proporcionen todos los campos requeridos
             if (!nombre || !correo || !numLic || !password) {
                 return res.status(400).json({
                     error: 'Todos los campos son obligatorios'
                 });
             }
 
-            // Verificar si ya existe un cliente con el mismo correo
+           
             const clienteExistente = await Cliente.findOne({ where: { correo } });
             if (clienteExistente) {
                 return res.status(400).json({
@@ -25,8 +24,6 @@ const clienteController = {
                 });
             }
 
-            // Crear el nuevo cliente
-            // No necesitamos encriptar la contraseña aquí porque ya lo hace el hook beforeCreate
             const nuevoCliente = await Cliente.create({
                 nombre,
                 correo,
@@ -34,7 +31,6 @@ const clienteController = {
                 password
             });
 
-            // Evitar enviar la contraseña en la respuesta
             const clienteResponse = {
                 id: nuevoCliente.id,
                 nombre: nuevoCliente.nombre,
@@ -55,12 +51,12 @@ const clienteController = {
         }
     },
 
-    // Método para login de cliente
+  
     async loginCliente(req, res) {
         try {
             const { correo, password } = req.body;
 
-            // Validar que se proporcionen los campos necesarios
+            
             if (!correo || !password) {
                 return res.status(400).json({
                     error: 'Correo y contraseña son requeridos'
